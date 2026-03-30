@@ -13,6 +13,7 @@ import com.app.member.controller.MemberJoinOkController;
 import com.app.member.controller.MemberLoginController;
 import com.app.member.controller.MemberLoginOkController;
 import com.app.member.controller.MemberMyPageController;
+import com.app.member.controller.MemberOrderListController;
 
 public class MemberFrontController extends HttpServlet {
 	@Override
@@ -32,7 +33,8 @@ public class MemberFrontController extends HttpServlet {
 			result = new MemberLoginController().excute(req, resp);
 		} else if(target.equals("login-ok")) {
 			result = new MemberLoginOkController().excute(req, resp);
-		} else if(target.equals("update")) {
+		} else if(target.equals("order-list")) {
+			result = new MemberOrderListController().excute(req, resp);
 		} else if(target.equals("update-ok")) {
 		} else if(target.equals("withdraw")) {
 		} else if(target.equals("my-page")) {

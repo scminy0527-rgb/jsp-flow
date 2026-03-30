@@ -31,4 +31,22 @@
   	<url-pattern>*.product</url-pattern>
   </servlet-mapping>
   
+  
+  <!-- Order Service -->
+  <servlet>
+  	<servlet-name>OrderFrontController</servlet-name>
+  	<servlet-class>com.app.order.OrderFrontController</servlet-class>
+  </servlet>
+  
+  <servlet-mapping>
+  	<servlet-name>OrderFrontController</servlet-name>
+  	<url-pattern>*.order</url-pattern>
+  </servlet-mapping>
+  
+  
+  
+  
+  
+  
+  
 </web-app>

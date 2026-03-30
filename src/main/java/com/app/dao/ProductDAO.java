@@ -40,4 +40,19 @@ public class ProductDAO {
 	public void delete(Long id) {
 		sqlSession.delete("product.delete", id);
 	}
+	
+//	상품 재고 다운시키기
+	public void decreaseProductStock(ProductVO productVO) {
+		sqlSession.update("product.decreaseProductStock", productVO);
+	}
+	
+//	상품 재고 올리기
+	public void increaseProductStock(ProductVO productVO) {
+		sqlSession.update("product.increaseProductStock", productVO);
+	}
+	
+	
+	
+	
+	
 }

@@ -33,4 +33,22 @@
 		FROM TBL_PRODUCT
 		WHERE ID = #{id}
 	</delete>
+	
+	<update id="decreaseProductStock" parameterType="ProductVO">
+		UPDATE TBL_PRODUCT
+		SET PRODUCT_STOCK = PRODUCT_STOCK - #{productStock}
+		WHERE ID = #{id}
+	</update>
+	
+	<update id="increaseProductStock" parameterType="ProductVO">
+		UPDATE TBL_PRODUCT
+		SET PRODUCT_STOCK = PRODUCT_STOCK + #{productStock}
+		WHERE ID = #{id}
+	</update>
+	
+	
+	
+	
+	
+	
 </mapper>

@@ -56,6 +56,9 @@ public class MemberDAO {
 		return Optional.ofNullable(sqlSession.selectOne("member.selectById", id));
 	}
 	
+	public Long selectIdByMemberEmail(String memberEmail) {
+		return sqlSession.selectOne("member.selectIdByMemberEmail", memberEmail);
+	}
 	
 	
 	

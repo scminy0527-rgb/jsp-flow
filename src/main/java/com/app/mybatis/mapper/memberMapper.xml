@@ -32,5 +32,12 @@
        FROM TBL_MEMBER
        WHERE ID = #{id}
     </select>
+    
+    <!-- 멤버 이메일로 아이디 조회 -->
+    <select id="selectIdByMemberEmail" parameterType="String" resultType="Long">
+    	SELECT ID
+		FROM TBL_MEMBER
+		WHERE MEMBER_EMAIL = #{memberEmail}
+    </select>
 	
 </mapper>

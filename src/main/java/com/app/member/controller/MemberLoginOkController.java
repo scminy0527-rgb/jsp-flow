@@ -50,7 +50,7 @@ public class MemberLoginOkController implements Action {
 		
 		loginMember = foundMember.get();
 		result.setRedirect(true);
-		result.setPath("/flow/my-page.member");
+		result.setPath("/flow/list.product");
 		
 //		비밀번호가 일치 한다면
 //		1. 회원 정보를 서버 저장소에 저장

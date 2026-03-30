@@ -2,5 +2,50 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="order">
+	<insert id="insert" parameterType="OrderVO">
+		INSERT INTO TBL_ORDER
+		VALUES (SEQ_ORDER.NEXTVAL, #{orderCount}, #{productId}, #{memberId})
+	</insert>
+	
+	<select id="selectAll" resultType="OrderDTO">
+		SELECT 
+			TBO.ID, TBO.ORDER_COUNT, TBO.PRODUCT_ID, TBO.MEMBER_ID, TBO.ORDER_COUNT * TBP.PRODUCT_PRICE TOTAL_PRICE,
+			TBM.MEMBER_EMAIL, TBM.MEMBER_NAME,
+			TBP.PRODUCT_NAME, TBP.PRODUCT_PRICE, TBP.PRODUCT_STOCK
+		FROM TBL_ORDER TBO
+		JOIN TBL_MEMBER TBM ON TBO.MEMBER_ID = TBM.ID
+		JOIN TBL_PRODUCT TBP ON TBO.PRODUCT_ID = TBP.ID
+	</select>
+	
+	<select id="findAllByMemberId" parameterType="Long" resultType="OrderDTO">
+		SELECT 
+			TBO.ID, TBO.ORDER_COUNT, TBO.PRODUCT_ID, TBO.MEMBER_ID, TBO.ORDER_COUNT * TBP.PRODUCT_PRICE TOTAL_PRICE,
+			TBM.MEMBER_EMAIL, TBM.MEMBER_NAME,
+			TBP.PRODUCT_NAME, TBP.PRODUCT_PRICE, TBP.PRODUCT_STOCK
+		FROM TBL_ORDER TBO
+		JOIN TBL_MEMBER TBM ON TBO.MEMBER_ID = TBM.ID
+		JOIN TBL_PRODUCT TBP ON TBO.PRODUCT_ID = TBP.ID
+		WHERE TBO.MEMBER_ID = #{id}
+	</select>
+	
+	
+	<!-- 한개만 가져오는거도 필요 -->
+	<select id="select" parameterType="Long" resultType="OrderDTO">
+		SELECT 
+			TBO.ID, TBO.ORDER_COUNT, TBO.PRODUCT_ID, TBO.MEMBER_ID, TBO.ORDER_COUNT * TBP.PRODUCT_PRICE TOTAL_PRICE,
+			TBM.MEMBER_EMAIL, TBM.MEMBER_NAME,
+			TBP.PRODUCT_NAME, TBP.PRODUCT_PRICE, TBP.PRODUCT_STOCK
+		FROM TBL_ORDER TBO
+		JOIN TBL_MEMBER TBM ON TBO.MEMBER_ID = TBM.ID
+		JOIN TBL_PRODUCT TBP ON TBO.PRODUCT_ID = TBP.ID
+		WHERE TBO.ID = #{id}
+	</select>
+	
+	<delete id="cancel" parameterType="Long">
+		DELETE FROM TBL_ORDER
+		WHERE ID = #{id}
+	</delete>
+	
+	
 	
 </mapper>
